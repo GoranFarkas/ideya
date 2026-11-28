@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideyá · Estudio de programación e IA en Mérida</title>
+<meta name="description" content="Páginas, tiendas, WhatsApp automático y visores 3D para negocios de Mérida que ya venden. Empezamos con un diagnóstico de una semana: $4,500 y te llevas el plan, el precio y la fecha por escrito.">
+<!-- BORRADOR: no indexar hasta que Igor apruebe y se publique en su dominio -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Ideyá · Lo piensas. Lo tienes.">
+<meta property="og:description" content="Estudio de programación e IA en Mérida. Diagnóstico de una semana por $4,500.">
+<meta property="og:image" content="img/agata-aerea.webp">
+<meta name="theme-color" content="#14332A">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face{font-family:'Bricolage Grotesque';src:url('fuentes/bricolage-var.woff2') format('woff2-variations');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Inter';src:url('fuentes/inter-400.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Inter';src:url('fuentes/inter-600.woff2') format('woff2');font-weight:600 700;font-display:swap}
+
+  :root{
+    --fondo:#F2F3EE; --tinta:#14332A; --tinta2:#1E4A3C; --grafito:#5A6B62; --linea:#DDE0D6;
+    --lima:#C9F158; --limaprof:#5A7018; --tenue:#A9BDB4; --campo:#E9ECE3;
+    --display:'Bricolage Grotesque','Inter',sans-serif;
+    --curva:cubic-bezier(0.22,1,0.36,1);
+    /* espaciado: 4 8 12 16 24 32 40 48 64 80 96 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--fondo);color:var(--tinta);font:400 16px/24px 'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+  ::selection{background:var(--lima);color:var(--tinta)}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--limaprof);outline-offset:4px;border-radius:4px}
+  .oscuro :focus-visible{outline-color:var(--lima)}
+
+  /* estilos de texto (escala de Tailwind) */
+  .heading-1{font-family:var(--display);font-weight:800;font-size:60px;line-height:60px;letter-spacing:-.028em}
+  .heading-2{font-family:var(--display);font-weight:800;font-size:48px;line-height:48px;letter-spacing:-.028em}
+  .heading-3{font-family:var(--display);font-weight:800;font-size:36px;line-height:40px;letter-spacing:-.024em}
+  .heading-5{font-family:var(--display);font-weight:700;font-size:24px;line-height:32px;letter-spacing:-.018em}
+  .title-2{font-weight:600;font-size:18px;line-height:28px}
+  .body-3{font-size:16px;line-height:24px}
+  .body-6{font-size:14px;line-height:20px}
+  .caption-3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  h1,h2,h3{text-wrap:balance}
+  p,li,dd{text-wrap:pretty}
+
+  .salto{position:absolute;left:16px;top:-48px;background:var(--lima);color:var(--tinta);padding:8px 12px;border-radius:8px;
+    font-weight:600;z-index:20;transition:transform .3s var(--curva)}
+  .salto:focus{transform:translateY(64px)}
+
+  .ancho{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* botones */
+  .boton{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-weight:600;
+    font-size:16px;line-height:24px;text-decoration:none;border:0;cursor:pointer;
+    transition:transform .3s var(--curva),background-color .3s var(--curva)}
+  .boton:hover{transform:translateY(-2px)}
+  .boton:active{transform:translateY(1px) scale(.98)}
+  .boton.lima{background:var(--lima);color:var(--tinta)}
+  .boton.lima:hover{background:#D6F57A}
+  .boton.contorno{border:1px solid currentColor;padding:8px 12px;font-size:14px;line-height:20px;background:transparent}
+  .boton svg{width:20px;height:20px}
+
+  /* navegación */
+  .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:24px;
+    padding:8px 8px 8px 16px;border-radius:12px;background:rgba(20,51,42,.78);backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);color:var(--fondo);width:max-content;max-width:calc(100% - 32px)}
+  .nav img{height:22px;width:auto}
+  .nav ul{display:flex;gap:16px;list-style:none}
+  .nav ul a{font-size:14px;line-height:20px;text-decoration:none;color:#CFDDD6;transition:color .3s var(--curva)}
+  .nav ul a:hover{color:var(--fondo)}
+  .nav .boton{color:var(--fondo)}
+
+  /* héroe */
+  .heroe{background:var(--tinta);color:var(--fondo);padding:144px 0 80px;overflow:hidden}
+  .heroe .ancho{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .heroe h1{max-width:680px}
+  .heroe .sub{max-width:680px;margin-top:24px;font-size:18px;line-height:28px;color:#CFDDD6}
+  .heroe .sub b{color:var(--fondo);font-weight:600}
+  .heroe .acciones{display:flex;align-items:center;gap:24px;margin-top:40px;flex-wrap:wrap}
+  .heroe .nota{font-size:14px;line-height:20px;color:var(--tenue)}
+  .prueba{margin-top:48px;padding-top:24px;border-top:1px solid #2C4E43;display:grid;grid-template-columns:repeat(3,auto);
+    gap:32px;justify-content:start}
+  .prueba b{display:block;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:30px;line-height:36px;letter-spacing:-.02em;color:var(--fondo)}
+  .prueba span{font-size:12px;line-height:16px;color:var(--tenue)}
+  .telefono{justify-self:center;width:300px;border-radius:40px;padding:12px;background:#0E2620;
+    box-shadow:0 32px 64px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.06)}
+  .telefono img{border-radius:28px;aspect-ratio:840/1599;object-fit:cover;width:100%}
+  .telefono figcaption{font-size:12px;line-height:16px;color:var(--tenue);text-align:center;margin-top:12px}
+
+  /* secciones */
+  section.bloque{padding:96px 0}
+  .bloque h2{max-width:720px}
+  .bloque .entrada{max-width:640px;margin-top:16px;color:var(--grafito);font-size:18px;line-height:28px}
+
+  .sintomas{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+  .sintomas div{border-top:2px solid var(--tinta);padding-top:16px}
+  .sintomas p{margin-top:8px;color:var(--grafito)}
+
+  /* servicios con precio */
+  .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+  .servicio{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;
+    transition:transform .5s var(--curva)}
+  .servicio:hover{transform:translateY(-4px)}
+  .servicio .plazo{color:var(--limaprof)}
+  .servicio p{color:var(--grafito);font-size:14px;line-height:20px;flex:1}
+  .servicio .precio{font-family:var(--display);font-weight:800;font-size:30px;line-height:36px;letter-spacing:-.02em}
+  .servicio .precio small{font-family:'Inter',sans-serif;font-weight:400;font-size:14px;letter-spacing:0;color:var(--grafito)}
+  .servicio.puerta{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+  .servicio.puerta p,.servicio.puerta .precio small{color:#CFDDD6}
+  .servicio.puerta .plazo{color:var(--lima)}
+  .pendiente{display:inline-block;font-family:'Inter',sans-serif;font-size:14px;line-height:20px;font-weight:600;
+    background:#FCEBDD;color:#8A3A0B;border:1px dashed #C2410C;border-radius:8px;padding:4px 8px;letter-spacing:0}
+  .iva{margin-top:16px;font-size:14px;line-height:20px;color:var(--grafito)}
+
+  /* frase que se enciende */
+  .frase{padding:96px 0;background:var(--campo)}
+  .frase p{max-width:860px;font-family:var(--display);font-weight:800;font-size:48px;line-height:48px;letter-spacing:-.028em}
+  .frase .p{color:rgba(20,51,42,.28);transition:color .5s var(--curva)}
+  .frase .p.on{color:var(--tinta)}
+
+  /* demo */
+  .demo .ancho{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+  .demo figure img{border-radius:16px;border:1px solid var(--linea);box-shadow:0 24px 48px rgba(0,0,0,.10)}
+  .demo figcaption{font-size:12px;line-height:16px;color:var(--grafito);margin-top:12px}
+  .datos{list-style:none;margin-top:32px;display:grid;gap:16px}
+  .datos li{display:flex;gap:16px;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--linea)}
+  .datos b{font-family:var(--display);font-weight:800;font-size:24px;line-height:32px;min-width:112px;white-space:nowrap}
+  .datos span{color:var(--grafito)}
+
+  /* pasos */
+  .pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;counter-reset:paso}
+  .pasos li{counter-increment:paso;border-top:2px solid var(--tinta);padding-top:16px}
+  .pasos li::before{content:counter(paso);display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;
+    border-radius:999px;background:var(--tinta);color:var(--fondo);font-weight:600;font-size:14px;margin-bottom:16px}
+  .pasos p{margin-top:8px;color:var(--grafito)}
+
+  /* garantías */
+  .garantias{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+  .garantias div{border:1px solid var(--linea);border-radius:16px;padding:24px;background:#fff}
+  .garantias h3{font-size:18px;line-height:28px;font-weight:600;margin-bottom:12px}
+  .garantias ul{list-style:none;display:grid;gap:8px;color:var(--grafito)}
+  .garantias li{padding-left:24px;position:relative}
+  .garantias li::before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border-radius:999px;background:var(--tinta)}
+  .garantias .no li::before{background:transparent;border:1.5px solid var(--grafito)}
+
+  /* preguntas */
+  .preguntas{margin-top:48px;max-width:760px;border-top:1px solid var(--linea)}
+  .preguntas details{border-bottom:1px solid var(--linea)}
+  .preguntas summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;position:relative;font-weight:600;font-size:18px;line-height:28px}
+  .preguntas summary::-webkit-details-marker{display:none}
+  .preguntas summary::after{content:"";position:absolute;right:8px;top:32px;width:12px;height:12px;border-right:2px solid var(--tinta);
+    border-bottom:2px solid var(--tinta);transform:rotate(45deg);transition:transform .5s var(--curva)}
+  .preguntas details[open] summary::after{transform:translateY(4px) rotate(-135deg)}
+  .preguntas dd,.preguntas .resp{padding:0 0 24px;color:var(--grafito);max-width:680px}
+
+  /* cierre */
+  .cierre{background:var(--tinta);color:var(--fondo);padding:96px 0;text-align:left}
+  .cierre p.sub{margin-top:16px;color:#CFDDD6;font-size:18px;line-height:28px;max-width:600px}
+  .cierre .boton{margin-top:40px}
+
+  footer{background:var(--tinta);color:var(--tenue);border-top:1px solid #2C4E43;padding:32px 0;font-size:14px;line-height:20px}
+  footer .ancho{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  footer img{height:20px}
+  footer a{color:var(--tenue)}
+  footer nav{display:flex;gap:16px;flex-wrap:wrap}
+
+  /* aparición al bajar */
+  .revela{opacity:0;transform:translateY(32px);transition:opacity .7s var(--curva),transform .7s var(--curva)}
+  .revela.visto{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .heroe{padding:120px 0 64px}
+    .heroe .ancho,.demo .ancho{grid-template-columns:1fr}
+    .heading-1{font-size:48px;line-height:48px}
+    .heading-2{font-size:36px;line-height:40px}
+    .frase p{font-size:36px;line-height:40px}
+    .servicios{grid-template-columns:1fr 1fr}
+    .sintomas,.pasos{grid-template-columns:1fr;gap:24px}
+    .garantias{grid-template-columns:1fr}
+    .nav ul{display:none}
+    .telefono{width:240px}
+  }
+  @media (max-width:560px){
+    .heading-1{font-size:36px;line-height:40px}
+    .heading-2{font-size:30px;line-height:36px}
+    .frase p{font-size:30px;line-height:36px}
+    .servicios{grid-template-columns:1fr}
+    .prueba{grid-template-columns:repeat(3,1fr);gap:16px}
+    .prueba b{font-size:24px;line-height:32px}
+    section.bloque,.frase,.cierre{padding:64px 0}
+    .heroe .sub{font-size:16px;line-height:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .revela{opacity:1;transform:none;transition:none}
+    .frase .p{color:var(--tinta);transition:none}
+    .boton,.servicio{transition:none}
+  }
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav oscuro" aria-label="Principal">
+  <a href="#inicio" aria-label="Ideyá, inicio"><img src="marca/IDEYA-logotipo-A-tinta.svg" alt="Ideyá"></a>
+  <ul>
+    <li><a href="#que-hago">Qué hago</a></li>
+    <li><a href="#como">Cómo trabajo</a></li>
+    <li><a href="#preguntas">Preguntas</a></li>
+  </ul>
+  <a class="boton contorno" data-wa href="https://wa.me/529991123966">Diagnóstico</a>
+</nav>
+
+<header class="heroe oscuro" id="inicio">
+  <div class="ancho">
+    <div>
+      <h1 class="heading-1">Páginas, tiendas y visores 3D<br>para negocios que ya venden.</h1>
+      <p class="sub">Soy Igor, de Ideyá, un estudio de programación e IA en Mérida. Empezamos con un
+        <b>diagnóstico de una semana por $4,500</b>: te llevas el plan, el precio y la fecha por escrito.
+        Si contratas, se descuenta.</p>
+      <div class="acciones">
+        <a class="boton lima" data-wa href="https://wa.me/529991123966">
+          <svg viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M187.58 144.84l-32-16a8 8 0 0 0-8 .5l-14.69 9.8a40.55 40.55 0 0 1-16-16l9.8-14.69a8 8 0 0 0 .5-8l-16-32A8 8 0 0 0 104 64a40 40 0 0 0-40 40 88.1 88.1 0 0 0 88 88 40 40 0 0 0 40-40 8 8 0 0 0-4.42-7.16ZM152 176a72.08 72.08 0 0 1-72-72 24 24 0 0 1 19.29-23.54l11.48 23L101 118a8 8 0 0 0-.73 7.51 56.47 56.47 0 0 0 30.15 30.15A8 8 0 0 0 138 155l14.61-9.74 23 11.48A24 24 0 0 1 152 176ZM128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24Zm0 192a87.87 87.87 0 0 1-44.06-11.81 8 8 0 0 0-6.54-.67L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216Z"/></svg>
+          Pedir mi diagnóstico
+        </a>
+        <span class="nota">Por WhatsApp · te contesto el mismo día</span>
+      </div>
+      <div class="prueba" aria-label="Ágata, un visor hecho por Ideyá">
+        <div><b>160</b><span>lotes con precio, en Ágata</span></div>
+        <div><b>10.4 MB</b><span>un solo archivo</span></div>
+        <div><b>0</b><span>apps que instalar</span></div>
+      </div>
+    </div>
+    <figure class="telefono">
+      <img src="img/agata-celular.webp" width="840" height="1599"
+        alt="Visor 3D de Ágata en un celular: ficha del lote 114 con medidas, precio de lista y plan de pagos">
+      <figcaption>Ágata, visor 3D de lotes · hecho por Ideyá</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="bloque revela" aria-labelledby="t-problema">
+    <div class="ancho">
+      <h2 class="heading-2" id="t-problema">Casi nunca falta una página.<br>Falta que la página venda.</h2>
+      <p class="entrada">Si ya vendes por WhatsApp o por internet, lo que te frena suele ser una de estas tres.</p>
+      <div class="sintomas">
+        <div><h3 class="heading-5">Carga lento</h3><p>El cliente se va antes del tercer segundo y no vuelve.</p></div>
+        <div><h3 class="heading-5">Catálogo genérico</h3><p>Las mismas fotos y la misma ficha que cualquiera puede copiar. Nada dice «esto es de ellos».</p></div>
+        <div><h3 class="heading-5">Cotización a mano</h3><p>Tardas horas o días en mandar un número, y ahí se enfría el que ya estaba listo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque revela" id="que-hago" aria-labelledby="t-hago" style="padding-top:0">
+    <div class="ancho">
+      <h2 class="heading-2" id="t-hago">Lo que hago, con plazo y precio</h2>
+      <p class="entrada">Los plazos cuentan desde que llegan tus datos y accesos. El precio final sale del diagnóstico.</p>
+      <div class="servicios">
+        <article class="servicio puerta">
+          <span class="caption-3 plazo">Una semana · se empieza aquí</span>
+          <h3 class="heading-5">Diagnóstico</h3>
+          <p>Reviso tu negocio, lo que vendes y cómo te llegan los clientes. Te entrego el plan por fases, con precio y fecha de cada una. Si contratas, los $4,500 se descuentan.</p>
+          <div class="precio">$4,500</div>
+        </article>
+        <article class="servicio">
+          <span class="caption-3 plazo">48 horas</span>
+          <h3 class="heading-5">Página que vende</h3>
+          <p>Rápida en el celular, con tus productos y un solo botón que lleva a WhatsApp o a comprar.</p>
+          <div class="precio"><span class="pendiente">[PENDIENTE — precio desde]</span></div>
+        </article>
+        <article class="servicio">
+          <span class="caption-3 plazo">3 semanas</span>
+          <h3 class="heading-5">Tienda con pago y envíos</h3>
+          <p>Cobras en línea, el pedido te llega ordenado y la guía de envío sale sola.</p>
+          <div class="precio"><small>desde</small> $28,000</div>
+        </article>
+        <article class="servicio">
+          <span class="caption-3 plazo">2 a 3 semanas</span>
+          <h3 class="heading-5">WhatsApp que contesta solo</h3>
+          <p>Responde precios, existencias y envíos con tu catálogo, y te pasa al cliente cuando ya quiere comprar.</p>
+          <div class="precio"><small>desde</small> $22,000</div>
+        </article>
+        <article class="servicio">
+          <span class="caption-3 plazo">3 semanas</span>
+          <h3 class="heading-5">Visor 3D para desarrollos</h3>
+          <p>Tus lotes en 3D con su ficha, precio y disponibilidad del CRM. El cliente elige su lote desde el teléfono.</p>
+          <div class="precio"><small>desde</small> $220,000 <small>hasta 500 lotes</small></div>
+        </article>
+        <article class="servicio">
+          <span class="caption-3 plazo">6 a 8 semanas</span>
+          <h3 class="heading-5">Sistema con CRM</h3>
+          <p>Prospectos, cotizaciones y seguimiento en un solo lugar, hecho a la medida de cómo vendes.</p>
+          <div class="precio"><span class="pendiente">[PENDIENTE — precio desde]</span></div>
+        </article>
+      </div>
+      <p class="iva">Precios en pesos, más IVA si necesitas factura. La mitad para arrancar y la otra mitad cuando lo ves funcionando.</p>
+    </div>
+  </section>
+
+  <section class="frase" aria-label="Cómo trabaja Ideyá">
+    <div class="ancho">
+      <p id="frase">Tú me cuentas la idea. Yo te la entrego funcionando, con precio y fecha por escrito.</p>
+    </div>
+  </section>
+
+  <section class="bloque demo revela" aria-labelledby="t-demo">
+    <div class="ancho">
+      <div>
+        <h2 class="heading-2" id="t-demo">Ágata: 160 lotes que se eligen desde el teléfono</h2>
+        <p class="entrada">Un visor 3D de un fraccionamiento en Mérida. El cliente entra, se ubica, elige su lote y se lleva
+          la cotización, sin instalar nada y sin esperar a que alguien le conteste.</p>
+        <ul class="datos">
+          <li><b>160</b><span>lotes con medida, estado y precio</span></li>
+          <li><b>10.4 MB</b><span>todo en un archivo que abre en el celular</span></li>
+          <li><b>0</b><span>apps ni cuentas para el cliente</span></li>
+        </ul>
+        <p class="iva">¿Lo quieres ver en vivo? Te lo enseño en la llamada del diagnóstico.</p>
+      </div>
+      <figure>
+        <img src="img/agata-aerea.webp" width="1280" height="800"
+          alt="Vista aérea del visor 3D de Ágata: manzanas de lotes, calles, árboles y casa club">
+        <figcaption>Vista aérea del visor de Ágata, hecho por Ideyá. Precio, superficie y estado salen del CRM del desarrollo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bloque revela" id="como" aria-labelledby="t-como" style="padding-top:0">
+    <div class="ancho">
+      <h2 class="heading-2" id="t-como">Cómo trabajamos</h2>
+      <ol class="pasos">
+        <li><h3 class="heading-5">Diagnóstico</h3><p>Una semana, $4,500. Te entrego el plan con precio y fecha de cada fase. Tú decides si seguimos.</p></li>
+        <li><h3 class="heading-5">Construyo</h3><p>Pagas la mitad para arrancar. Ves avances; nada se publica sin que lo apruebes.</p></li>
+        <li><h3 class="heading-5">Lo ves funcionando</h3><p>Pagas la otra mitad cuando ya funciona, en tu dominio y a tu nombre.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloque revela" aria-labelledby="t-garantia" style="padding-top:0">
+    <div class="ancho">
+      <h2 class="heading-2" id="t-garantia">Lo que prometo y lo que no</h2>
+      <div class="garantias">
+        <div>
+          <h3>Sí te garantizo</h3>
+          <ul>
+            <li>Que lo que entrego abre, funciona y muestra tus datos correctos.</li>
+            <li>El plazo y el precio por escrito antes de que pagues.</li>
+            <li>Que si falta un dato, se marca como pendiente. No se inventa.</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>No te garantizo</h3>
+          <ul>
+            <li>Un número de ventas ni un porcentaje de conversión. Nadie honesto puede firmar eso.</li>
+            <li>Plazos que corran antes de tener tus datos y accesos.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque revela" id="preguntas" aria-labelledby="t-preguntas" style="padding-top:0">
+    <div class="ancho">
+      <h2 class="heading-2" id="t-preguntas">Preguntas</h2>
+      <div class="preguntas">
+        <details><summary>¿Por qué cobras el diagnóstico?</summary>
+          <p class="resp">Porque es trabajo real: reviso tu negocio y te entrego un plan que puedes usar conmigo o con
+          quien quieras. Si contratas conmigo, los $4,500 se descuentan.</p></details>
+        <details><summary>¿Qué me llevo del diagnóstico?</summary>
+          <p class="resp">Un documento con lo que conviene hacer primero, las fases, el precio y la fecha de cada una,
+          y lo que necesito de ti para empezar.</p></details>
+        <details><summary>¿Cuándo y cómo pago?</summary>
+          <p class="resp">La mitad para arrancar cada fase y la otra mitad cuando la ves funcionando. Precios más IVA si
+          necesitas factura.</p></details>
+        <details><summary>¿Los plazos son reales?</summary>
+          <p class="resp">Sí, y cuentan desde que llegan tus datos y accesos, no desde que se firma. Página 48 horas,
+          visor 3D 3 semanas, sistema con CRM 6 a 8 semanas.</p></details>
+        <details><summary>¿Me garantizas ventas?</summary>
+          <p class="resp">No. Te garantizo que lo que entrego funciona y que tus datos se ven bien. Las ventas dependen de
+          tu producto, tu precio y tu atención; lo que hago es quitarte los frenos.</p></details>
+        <details><summary>¿Queda a mi nombre?</summary>
+          <p class="resp">Sí. Se publica en tu dominio y las cuentas son tuyas. Si quieres el código fuente, se puede
+          adquirir después.</p></details>
+        <details><summary>¿Hay que pagar algo al mes?</summary>
+          <p class="resp">Depende del proyecto: alojamiento, respaldos y cambios. La mensualidad se dice en el
+          diagnóstico, por escrito, antes de arrancar.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre oscuro" aria-labelledby="t-cierre">
+    <div class="ancho">
+      <h2 class="heading-2" id="t-cierre">Lo piensas. Lo tienes.</h2>
+      <p class="sub">Empieza con el diagnóstico: una semana, $4,500 y el plan por escrito.</p>
+      <a class="boton lima" data-wa href="https://wa.me/529991123966">
+        <svg viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M187.58 144.84l-32-16a8 8 0 0 0-8 .5l-14.69 9.8a40.55 40.55 0 0 1-16-16l9.8-14.69a8 8 0 0 0 .5-8l-16-32A8 8 0 0 0 104 64a40 40 0 0 0-40 40 88.1 88.1 0 0 0 88 88 40 40 0 0 0 40-40 8 8 0 0 0-4.42-7.16ZM152 176a72.08 72.08 0 0 1-72-72 24 24 0 0 1 19.29-23.54l11.48 23L101 118a8 8 0 0 0-.73 7.51 56.47 56.47 0 0 0 30.15 30.15A8 8 0 0 0 138 155l14.61-9.74 23 11.48A24 24 0 0 1 152 176ZM128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24Zm0 192a87.87 87.87 0 0 1-44.06-11.81 8 8 0 0 0-6.54-.67L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216Z"/></svg>
+        Pedir mi diagnóstico
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <img src="marca/IDEYA-logotipo-A-tinta.svg" alt="Ideyá">
+    <span>Ideyá · Estudio de programación e IA · Mérida, Yucatán · WhatsApp 999 112 39 66</span>
+    <nav aria-label="Legal">
+      <a href="#" aria-disabled="true" title="[PENDIENTE — aviso de privacidad]">Aviso de privacidad [PENDIENTE]</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Mensaje listo para WhatsApp
+  const texto = encodeURIComponent('Hola Igor, vi la página de Ideyá y quiero el diagnóstico de $4,500.');
+  document.querySelectorAll('[data-wa]').forEach(a => { a.href = 'https://wa.me/529991123966?text=' + texto; a.target = '_blank'; a.rel = 'noopener'; });
+
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Secciones que aparecen una sola vez
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.revela').forEach(el => quieto ? el.classList.add('visto') : io.observe(el));
+
+  // La frase se enciende palabra por palabra al cruzar la línea
+  const frase = document.getElementById('frase');
+  frase.innerHTML = frase.textContent.trim().split(/\s+/).map(p => '<span class="p">' + p + '</span>').join(' ');
+  const palabras = [...frase.querySelectorAll('.p')];
+  if (quieto) { palabras.forEach(p => p.classList.add('on')); }
+  else {
+    let pendiente = false;
+    const pinta = () => {
+      pendiente = false;
+      const linea = innerHeight * 0.62;
+      palabras.forEach(p => p.classList.toggle('on', p.getBoundingClientRect().top < linea));
+    };
+    addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pinta); } }, { passive: true });
+    pinta();
+  }
+
+  // Enlace sin destino: no hace nada mientras esté pendiente
+  document.querySelectorAll('[aria-disabled="true"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+</script>
+</body>
+</html>
